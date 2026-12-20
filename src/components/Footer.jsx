@@ -2,7 +2,7 @@ import React from 'react';
 import Seal from './Seal.jsx';
 import { SITE } from '../config/site.js';
 
-export default function Footer() {
+export default function Footer({ onNavigate }) {
   const year = new Date().getFullYear();
   return (
     <footer className="site-footer">
@@ -15,10 +15,11 @@ export default function Footer() {
           </div>
         </div>
         <nav className="footer-nav" aria-label="Footer">
-          <a href="#services">Services</a>
-          <a href="#archive">Archive</a>
-          <a href="#enquire">Enquire</a>
-          <a href="#visit">Visit</a>
+          <button type="button" onClick={() => onNavigate('home')}>Home</button>
+          <button type="button" onClick={() => onNavigate('tattoos')}>Tattoo archive</button>
+          <button type="button" onClick={() => onNavigate('services')}>Services</button>
+          <button type="button" onClick={() => onNavigate('about')}>Visit</button>
+          <button type="button" onClick={() => onNavigate('booking')}>Enquire</button>
           <a href={SITE.instagram.url} target="_blank" rel="noopener noreferrer">Instagram</a>
         </nav>
         <div className="footer-legal">

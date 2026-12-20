@@ -183,7 +183,7 @@ export default function Archive({ onEnquire }) {
           <span className="state-kicker">Archive opening soon</span>
           <h3>Completed work will appear here.</h3>
           <p>Follow the studio on Instagram for the latest pieces, or start an enquiry and bring your own idea.</p>
-          <a className="text-link" href="#enquire">Start an enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
+          <button type="button" className="text-link text-button" onClick={() => onEnquire('tattoo')}>Start an enquiry <ArrowUpRight size={16} aria-hidden="true" /></button>
         </div>
       )}
 

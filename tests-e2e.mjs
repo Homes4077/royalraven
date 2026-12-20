@@ -60,6 +60,7 @@ const sample = {
     req.continue();
   });
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  await page.click('#tab-tattoos');
   await page.waitForSelector('.pin-grid');
   const cards = await page.$$eval('.pin', (els) => els.length);
   check('archive renders valid entries and skips broken one', cards === 3, `cards=${cards}`);
@@ -185,12 +186,13 @@ const sample = {
   await page.setViewport({ width: 1440, height: 900 });
   const errors = watch(page);
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  await page.click('#tab-services');
   await page.evaluate(() => [...document.querySelectorAll('.service-action')][2].click());
   await new Promise((r) => setTimeout(r, 900));
   const selected = await page.$eval('.segmented label.is-selected', (e) => e.textContent);
   check('service "Enquire" preselects the matching service', /Hair/.test(selected), selected);
   const hash = await page.evaluate(() => location.hash);
-  check('service enquire updates hash to #enquire', hash === '#enquire', hash);
+  check('service enquire updates hash to #booking', hash === '#booking', hash);
   check('no console errors in services routing', errors.length === 0, errors.join(' | '));
   await page.close();
 }
@@ -202,6 +204,12 @@ for (const w of widths) {
   await page.setViewport({ width: w, height: 844 });
   const errors = watch(page);
   await page.goto(BASE + '/', { waitUntil: 'networkidle0' });
+  if (w > 860) {
+    await page.click('#tab-services');
+    const activePanel = await page.$eval('#panel-services', (e) => !e.hidden && e.classList.contains('is-active'));
+    check(`tab navigation activates Services at ${w}px`, activePanel === true);
+    await page.click('#tab-home');
+  }
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   check(`no horizontal overflow at ${w}px`, overflow <= 0, `overflow=${overflow}`);
   if (w === 390) {
@@ -214,7 +222,7 @@ for (const w of widths) {
     const panelShown = await page.$eval('#mobile-nav', (e) => getComputedStyle(e).display !== 'none');
     check('mobile panel opens', panelShown);
     await page.screenshot({ path: '/home/claude/shots/m-menu.png' });
-    await page.click('.mobile-panel a');
+    await page.click('.mobile-panel .mobile-tab:nth-child(2)');
     await new Promise((r) => setTimeout(r, 300));
     const closed = await page.$eval('.menu-toggle', (e) => e.getAttribute('aria-expanded'));
     check('choosing a link closes the mobile menu', closed === 'false');

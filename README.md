@@ -1,6 +1,6 @@
 # Royal Raven Sanctuary website
 
-Single-page marketing site with an archive, enquiry form, and two legal pages. Built with React and Vite.
+Tabbed marketing site with a tattoo archive, enquiry form, and two legal pages. Built with React and Vite. Main sections are Home, Tattoo archive, Services, The sanctuary, and Request a visit; tab state is reflected in the URL hash.
 
 ## Run locally
 
@@ -16,13 +16,11 @@ npm run build      # outputs dist/
 npm run preview    # serves dist/ locally to check the production build
 ```
 
-## Before launch
+## Deployment details
 
-1. Replace `https://royalravensanctuary.example` with the live domain in:
-   `index.html`, `privacy.html`, `terms.html`, `public/robots.txt`, `public/sitemap.xml`.
-2. Confirm the business details in `src/config/site.js`. Add a WhatsApp number or email there only if they should be shown.
-3. Add completed work to the archive (see below).
-4. Review the privacy policy and terms with the owner or a qualified lawyer.
+The canonical and social-preview URLs currently use `https://royalraven-seven.vercel.app`. If a custom domain is connected later, update the URL consistently in `index.html`, `privacy.html`, `terms.html`, `robots.txt`, `sitemap.xml`, and `src/config/site.js`.
+
+Confirm the business details in `src/config/site.js`. Add a WhatsApp number or email there only if they should be shown. Add completed work to the archive (see below), and review the privacy policy and terms with the owner or a qualified lawyer.
 
 ## Adding completed work to the archive
 

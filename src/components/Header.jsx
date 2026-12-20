@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import Seal from './Seal.jsx';
 import useScrolled from '../hooks/useScrolled.js';
 
 const LINKS = [
-  { href: '#services', label: 'Services' },
-  { href: '#archive', label: 'Archive' },
-  { href: '#process', label: 'How it works' },
-  { href: '#visit', label: 'Visit' },
+  { id: 'home', label: 'Home' },
+  { id: 'tattoos', label: 'Tattoo archive' },
+  { id: 'services', label: 'Services' },
+  { id: 'about', label: 'The sanctuary' },
+  { id: 'booking', label: 'Request a visit' },
 ];
 
-export default function Header() {
+export default function Header({ activeTab, onNavigate }) {
   const scrolled = useScrolled();
   const [open, setOpen] = useState(false);
 
@@ -21,24 +22,39 @@ export default function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  const go = (id) => {
+    setOpen(false);
+    onNavigate(id);
+  };
+
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="header-inner">
-        <a className="brand" href="#top">
+        <button type="button" className="brand" onClick={() => go('home')} aria-label="Royal Raven Sanctuary home">
           <Seal size={44} />
           <span className="brand-text">
-            <span className="brand-name">Royal Raven</span>{' '}
+            <span className="brand-name">Royal Raven</span>
             <span className="brand-sub">Sanctuary</span>
           </span>
-        </a>
+        </button>
 
-        <nav className="site-nav" aria-label="Primary">
-          <ul>
+        <nav className="site-nav" aria-label="Primary navigation">
+          <div className="desktop-tabs" role="tablist" aria-label="Website sections">
             {LINKS.map((link) => (
-              <li key={link.href}><a href={link.href}>{link.label}</a></li>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={activeTab === link.id}
+                aria-controls={`panel-${link.id}`}
+                id={`tab-${link.id}`}
+                className={`nav-tab ${link.id === 'booking' ? 'nav-tab-cta' : ''} ${activeTab === link.id ? 'is-active' : ''}`}
+                key={link.id}
+                onClick={() => go(link.id)}
+              >
+                {link.label}
+              </button>
             ))}
-          </ul>
-          <a className="btn btn-outline nav-cta" href="#enquire">Request a visit <ArrowUpRight size={15} /></a>
+          </div>
         </nav>
 
         <button
@@ -54,12 +70,22 @@ export default function Header() {
       </div>
 
       <div className="mobile-panel" id="mobile-nav" hidden={!open}>
-        <ul>
-          {LINKS.map((link) => (
-            <li key={link.href}><a href={link.href} onClick={() => setOpen(false)}>{link.label}</a></li>
+        <div className="mobile-tabs" role="tablist" aria-label="Website sections">
+          {LINKS.map((link, index) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === link.id}
+              aria-controls={`panel-${link.id}`}
+              id={`mobile-tab-${link.id}`}
+              className={`mobile-tab ${activeTab === link.id ? 'is-active' : ''}`}
+              key={link.id}
+              onClick={() => go(link.id)}
+            >
+              <span className="mobile-tab-index">0{index + 1}</span>{link.label}
+            </button>
           ))}
-        </ul>
-        <a className="btn btn-primary" href="#enquire" onClick={() => setOpen(false)}>Request a visit <ArrowUpRight size={15} /></a>
+        </div>
       </div>
     </header>
   );

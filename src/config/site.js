@@ -5,7 +5,7 @@ export const SITE = {
   name: 'Royal Raven Sanctuary',
   shortName: 'Royal Raven',
   // Replace with the live domain before launch (used for canonical links, sitemap, social previews).
-  url: 'https://royalravensanctuary.example',
+  url: 'https://royalraven-seven.vercel.app',
   locality: 'Kimbo, Ruiru, Kenya',
   instagram: {
     handle: 'royalravensanctuary',

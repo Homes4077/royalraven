@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 import Seal from './Seal.jsx';
 
-export default function Hero() {
+export default function Hero({ onNavigate }) {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -14,9 +14,10 @@ export default function Hero() {
           Custom black and grey tattoos, massage, hair and nails. Tell us what you have in mind and we will shape it with you.
         </p>
         <div className="cta-row">
-          <a className="btn btn-primary" href="#enquire">Request a visit <ArrowUpRight size={16} /></a>
-          <a className="text-link" href="#archive">View the tattoo archive <ArrowDownRight size={16} /></a>
+          <button type="button" className="btn btn-primary" onClick={() => onNavigate('booking')}>Request a visit <ArrowUpRight size={16} /></button>
+          <button type="button" className="text-link text-button" onClick={() => onNavigate('tattoos')}>View the tattoo archive <ArrowDownRight size={16} /></button>
         </div>
+        <div className="hero-footnote"><span className="hero-footnote-line" />Independent craft · Personal expression</div>
       </div>
 
       <figure className="hero-seal" aria-label="Royal Raven Sanctuary crest">
@@ -25,6 +26,7 @@ export default function Hero() {
         <Seal size={420} className="hero-crest" alt="Royal Raven Sanctuary crest" />
         <figcaption>Spa · Massage · Hair · Nails · Tattoo</figcaption>
       </figure>
+      <span className="hero-index" aria-hidden="true">01 / 05</span>
     </section>
   );
 }
