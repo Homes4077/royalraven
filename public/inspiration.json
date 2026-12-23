@@ -1,54 +1,10 @@
 {
   "items": [
-    {
-      "id": "cherub-01",
-      "title": "Butterfly",
-      "image": "/inspo/tattoo.jpg"
-    }
-  ],
-   "items": [
-    {
-      "id": "cherub-02",
-      "title": "​Winged Fairy & Sparkles",
-      "image": "/inspo/Arm.jpg"
-    }
-  ], 
-
-    "items": [
-    {
-      "id": "cherub-03",
-      "title": "​Calligraphy Name Script",
-      "image": "/inspo/nametat.jpg"
-    }
-  ],
-
-    "items": [
-    {
-      "id": "cherub-04",
-      "title": "​Botanical Lily & Butterfly Spine Piece",
-      "image": "/inspo/Back.jpg"
-    }
-  ],
-
-  
-  "items": [
-    {
-      "id": "cherub-05",
-      "title": "​ Ornamental Lotus Mandala Spine Piece",
-      "image": "/inspo/piece.jpg"
-    }
-  ],
-
-    "items": [
-    {
-      "id": "cherub-06",
-      "title": "​Swallowtail-Style Butterfly",
-      "image": "/inspo/Butt.jpg"
-    }
+    { "id": "cherub-01", "title": "Butterfly", "image": "/inspo/tattoo.jpg" },
+    { "id": "cherub-02", "title": "Winged Fairy & Sparkles", "image": "/inspo/Arm.jpg" },
+    { "id": "cherub-03", "title": "Calligraphy Name Script", "image": "/inspo/nametat.jpg" },
+    { "id": "cherub-04", "title": "Botanical Lily & Butterfly Spine Piece", "image": "/inspo/Back.jpg" },
+    { "id": "cherub-05", "title": "Ornamental Lotus Mandala Spine Piece", "image": "/inspo/piece.jpg" },
+    { "id": "cherub-06", "title": "Swallowtail-Style Butterfly", "image": "/inspo/Butt.jpg" }
   ]
-
-  
-  
-
-  
 }
